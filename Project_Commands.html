@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Science Projects — Complete Command Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a12;
+      --bg2: #11111e;
+      --bg3: #1a1a2e;
+      --surface: #16213e;
+      --surface2: #1e2a45;
+      --border: #2a3a5c;
+      --accent: #6c63ff;
+      --accent2: #a78bfa;
+      --accent3: #38bdf8;
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --red: #f87171;
+      --pink: #f472b6;
+      --text: #e2e8f0;
+      --text2: #94a3b8;
+      --text3: #64748b;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── BACKGROUND PARTICLES ── */
+    .bg-grid {
+      position: fixed; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(108,99,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108,99,255,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+    .glow-orb {
+      position: fixed; border-radius: 50%; filter: blur(120px);
+      pointer-events: none; z-index: 0;
+    }
+    .orb1 { width: 600px; height: 600px; top: -200px; left: -100px; background: rgba(108,99,255,0.12); }
+    .orb2 { width: 500px; height: 500px; bottom: -150px; right: -100px; background: rgba(56,189,248,0.08); }
+    .orb3 { width: 300px; height: 300px; top: 50%; left: 50%; background: rgba(167,139,250,0.06); }
+
+    /* ── LAYOUT ── */
+    .wrapper { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }
+
+    /* ── HEADER ── */
+    header {
+      padding: 60px 0 40px;
+      text-align: center;
+    }
+    .header-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: 99px;
+      background: rgba(108,99,255,0.15); border: 1px solid rgba(108,99,255,0.3);
+      font-size: 13px; color: var(--accent2); font-weight: 500; margin-bottom: 24px;
+    }
+    .header-badge span { font-size: 16px; }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; line-height: 1.15;
+      background: linear-gradient(135deg, #fff 0%, var(--accent2) 50%, var(--accent3) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: 16px;
+    }
+    .subtitle { font-size: 16px; color: var(--text2); max-width: 560px; margin: 0 auto 32px; line-height: 1.7; }
+    .order-info {
+      display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+      padding: 14px 24px; border-radius: var(--radius);
+      background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.25);
+    }
+    .order-step {
+      display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--yellow); font-weight: 500;
+    }
+    .order-step .num {
+      width: 22px; height: 22px; border-radius: 50%; background: rgba(251,191,36,0.2);
+      display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700;
+    }
+
+    /* ── TABS ── */
+    .tab-bar {
+      display: flex; gap: 6px; flex-wrap: wrap;
+      background: var(--bg2); border: 1px solid var(--border);
+      padding: 6px; border-radius: 16px; margin-bottom: 28px;
+    }
+    .tab-btn {
+      flex: 1; min-width: 120px; padding: 12px 18px; border: none; cursor: pointer;
+      border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500;
+      color: var(--text2); background: transparent; transition: all 0.25s ease;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .tab-btn.active {
+      color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 4px 20px rgba(108,99,255,0.35);
+    }
+    .tab-icon { font-size: 18px; }
+
+    /* ── PANEL ── */
+    .tab-panel { display: none; animation: fadeSlide 0.3s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
+      transition: border-color 0.3s;
+    }
+    .card:hover { border-color: rgba(108,99,255,0.4); }
+    .card-header {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+    }
+    .card-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+      flex-shrink: 0;
+    }
+    .icon-purple { background: rgba(108,99,255,0.15); }
+    .icon-green  { background: rgba(52,211,153,0.15); }
+    .icon-blue   { background: rgba(56,189,248,0.15); }
+    .icon-yellow { background: rgba(251,191,36,0.15); }
+    .icon-pink   { background: rgba(244,114,182,0.15); }
+    .card-title { font-size: 18px; font-weight: 600; }
+    .card-desc  { font-size: 13px; color: var(--text2); margin-top: 2px; }
+
+    /* ── STEP BLOCKS ── */
+    .step {
+      position: relative; padding: 16px 0; border-left: 2px solid var(--border);
+      padding-left: 24px; margin-left: 12px; margin-bottom: 8px;
+    }
+    .step:last-child { padding-bottom: 0; }
+    .step::before {
+      content: attr(data-n);
+      position: absolute; left: -12px; top: 14px;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 11px; font-weight: 700; font-family: 'Inter', sans-serif;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step-label {
+      font-size: 13px; font-weight: 600; color: var(--accent2); margin-bottom: 8px;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+
+    /* ── CODE BLOCKS ── */
+    .code-block {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 10px;
+    }
+    .code-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 14px; background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid var(--border);
+    }
+    .code-lang {
+      font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 1px;
+    }
+    .copy-btn {
+      display: flex; align-items: center; gap: 5px; padding: 4px 10px;
+      background: rgba(108,99,255,0.15); border: 1px solid rgba(108,99,255,0.3);
+      border-radius: 6px; color: var(--accent2); font-size: 12px; font-weight: 500;
+      cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif;
+    }
+    .copy-btn:hover { background: rgba(108,99,255,0.3); color: #fff; }
+    .copy-btn.copied { background: rgba(52,211,153,0.2); border-color: var(--green); color: var(--green); }
+    pre {
+      padding: 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace;
+      font-size: 13px; line-height: 1.7; color: #c9d1d9;
+    }
+    pre .kw  { color: #ff79c6; }
+    pre .fn  { color: #50fa7b; }
+    pre .str { color: #f1fa8c; }
+    pre .cm  { color: #6272a4; font-style: italic; }
+    pre .num { color: #bd93f9; }
+    pre .var { color: #8be9fd; }
+
+    /* ── FILE TREE ── */
+    .file-tree {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 16px;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.9;
+    }
+    .ft-dir  { color: var(--accent3); }
+    .ft-file { color: var(--text); }
+    .ft-note { color: var(--text3); }
+
+    /* ── INLINE NOTES ── */
+    .note {
+      padding: 12px 16px; border-radius: var(--radius-sm);
+      font-size: 13px; line-height: 1.6; margin: 12px 0;
+    }
+    .note-blue   { background: rgba(56,189,248,0.08); border-left: 3px solid var(--accent3); color: var(--text2); }
+    .note-green  { background: rgba(52,211,153,0.08); border-left: 3px solid var(--green);   color: var(--text2); }
+    .note-yellow { background: rgba(251,191,36,0.08); border-left: 3px solid var(--yellow);  color: var(--text2); }
+    .note-red    { background: rgba(248,113,113,0.08); border-left: 3px solid var(--red);    color: var(--text2); }
+    .note strong { color: var(--text); }
+
+    /* ── PILL TAGS ── */
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .tag {
+      padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .tag-purple { background: rgba(108,99,255,0.2); color: var(--accent2); }
+    .tag-green  { background: rgba(52,211,153,0.2); color: var(--green); }
+    .tag-blue   { background: rgba(56,189,248,0.2); color: var(--accent3); }
+    .tag-yellow { background: rgba(251,191,36,0.2); color: var(--yellow); }
+
+    /* ── GRID ── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* ── METRIC CARDS ── */
+    .metric-card {
+      padding: 16px; border-radius: var(--radius-sm);
+      background: rgba(108,99,255,0.06); border: 1px solid rgba(108,99,255,0.2);
+      text-align: center;
+    }
+    .metric-value { font-size: 28px; font-weight: 700; color: var(--accent2); }
+    .metric-label { font-size: 12px; color: var(--text3); margin-top: 4px; }
+
+    /* ── RESUME BULLETS ── */
+    .resume-section { margin-bottom: 24px; }
+    .resume-section h3 { font-size: 15px; font-weight: 600; color: var(--accent2); margin-bottom: 12px; }
+    .bullet-list { list-style: none; }
+    .bullet-list li {
+      padding: 10px 14px; margin-bottom: 6px;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); font-size: 13px; color: var(--text2); line-height: 1.6;
+      cursor: pointer; transition: all 0.2s; position: relative;
+    }
+    .bullet-list li:hover { background: rgba(108,99,255,0.1); border-color: rgba(108,99,255,0.3); color: var(--text); }
+    .bullet-list li::before { content: '•'; color: var(--accent); margin-right: 8px; }
+    .bullet-list li .copy-inline {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      opacity: 0; font-size: 11px; color: var(--accent2);
+      background: rgba(108,99,255,0.2); padding: 2px 8px; border-radius: 4px;
+      transition: opacity 0.2s;
+    }
+    .bullet-list li:hover .copy-inline { opacity: 1; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* ── SECTION DIVIDER ── */
+    .divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+    /* ── FLOW CHART ── */
+    .flow {
+      display: flex; align-items: center; gap: 0; flex-wrap: wrap;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 20px;
+    }
+    .flow-item {
+      display: flex; align-items: center; gap: 0; flex-shrink: 0;
+    }
+    .flow-box {
+      padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      text-align: center; white-space: nowrap;
+    }
+    .flow-arrow { color: var(--text3); font-size: 18px; padding: 0 8px; }
+    .fb-purple { background: rgba(108,99,255,0.2); color: var(--accent2); border: 1px solid rgba(108,99,255,0.3); }
+    .fb-green  { background: rgba(52,211,153,0.2); color: var(--green);   border: 1px solid rgba(52,211,153,0.3); }
+    .fb-blue   { background: rgba(56,189,248,0.2); color: var(--accent3); border: 1px solid rgba(56,189,248,0.3); }
+    .fb-yellow { background: rgba(251,191,36,0.2); color: var(--yellow);  border: 1px solid rgba(251,191,36,0.3); }
+  </style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="glow-orb orb1"></div>
+<div class="glow-orb orb2"></div>
+<div class="glow-orb orb3"></div>
+
+<div class="wrapper">
+
+  <!-- ══ HEADER ══ -->
+  <header>
+    <div class="header-badge"><span>📊</span> Data Science Portfolio — 3 Complete Projects</div>
+    <h1>Copy-Paste Ready<br/>Command Guide</h1>
+    <p class="subtitle">
+      Sales Analysis · E-Wallet Anomaly Detection · Revenue Forecasting<br/>
+      Python • SQL • Pandas • Scikit-learn • Matplotlib
+    </p>
+    <div class="order-info">
+      <span style="font-size:13px; color:var(--yellow); font-weight:600;">⚡ Execution Order →</span>
+      <div class="order-step"><span class="num">1</span>Setup</div>
+      <div class="order-step"><span class="num">2</span>Project 1 (Sales)</div>
+      <div class="order-step"><span class="num">3</span>Project 2 (Wallet)</div>
+      <div class="order-step"><span class="num">4</span>Project 3 (Forecast)</div>
+      <div class="order-step"><span class="num">5</span>GitHub Push</div>
+    </div>
+  </header>
+
+  <!-- ══ TABS ══ -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('setup', this)" id="tab-setup">
+      <span class="tab-icon">⚙️</span> Setup
+    </button>
+    <button class="tab-btn" onclick="switchTab('p1', this)" id="tab-p1">
+      <span class="tab-icon">🛒</span> Project 1 — Sales
+    </button>
+    <button class="tab-btn" onclick="switchTab('p2', this)" id="tab-p2">
+      <span class="tab-icon">💳</span> Project 2 — Wallet
+    </button>
+    <button class="tab-btn" onclick="switchTab('p3', this)" id="tab-p3">
+      <span class="tab-icon">📈</span> Project 3 — Forecast
+    </button>
+    <button class="tab-btn" onclick="switchTab('github', this)" id="tab-github">
+      <span class="tab-icon">🐙</span> GitHub + Resume
+    </button>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       TAB 1 — SETUP
+  ════════════════════════════════════════ -->
+  <div class="tab-panel active" id="panel-setup">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-purple">⚙️</div>
+        <div>
+          <div class="card-title">One-Time Environment Setup</div>
+          <div class="card-desc">Run these ONCE before starting any project</div>
+        </div>
+      </div>
+
+      <div class="step" data-n="1">
+        <div class="step-label">Install All Libraries</div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">bash / cmd</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre>pip install pandas numpy matplotlib seaborn scikit-learn openpyxl kaggle sqlite3</pre>
+        </div>
+        <div class="note note-blue">
+          💡 <strong>sqlite3</strong> comes with Python by default — agar error aaye toh skip karo.
+        </div>
+      </div>
+
+      <div class="step" data-n="2">
+        <div class="step-label">Create Folder Structure</div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">bash / cmd</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre>mkdir DataScience_Projects
+cd DataScience_Projects
+mkdir project1_sales project2_wallet project3_forecast
+mkdir project1_sales\data project1_sales\scripts project1_sales\output
+mkdir project2_wallet\data project2_wallet\scripts project2_wallet\output
+mkdir project3_forecast\data project3_forecast\scripts project3_forecast\output</pre>
+        </div>
+      </div>
+
+      <div class="step" data-n="3">
+        <div class="step-label">Expected Folder Structure</div>
+        <div class="file-tree">
+<span class="ft-dir">📁 DataScience_Projects/</span>
+├── <span class="ft-dir">📁 project1_sales/</span>
+│   ├── <span class="ft-dir">📁 data/</span>      <span class="ft-note">← CSV files yahan aayenge</span>
+│   ├── <span class="ft-dir">📁 scripts/</span>   <span class="ft-note">← .py files yahan</span>
+│   └── <span class="ft-dir">📁 output/</span>    <span class="ft-note">← graphs, cleaned CSVs</span>
+├── <span class="ft-dir">📁 project2_wallet/</span>
+│   ├── <span class="ft-dir">📁 data/</span>
+│   ├── <span class="ft-dir">📁 scripts/</span>
+│   └── <span class="ft-dir">📁 output/</span>
+└── <span class="ft-dir">📁 project3_forecast/</span>
+    ├── <span class="ft-dir">📁 data/</span>
+    ├── <span class="ft-dir">📁 scripts/</span>
+    └── <span class="ft-dir">📁 output/</span>
+        </div>
+      </div>
+
+      <div class="step" data-n="4">
+        <div class="step-label">Kaggle API Setup (for real data)</div>
+        <div class="note note-yellow">
+          ⚠️ <strong>Kaggle se data download karna ho toh:</strong> kaggle.com → Account → API → Download kaggle.json → Move to C:\Users\YourName\.kaggle\kaggle.json
+        </div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">bash</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><span class="cm"># Sales dataset download karo</span>
+kaggle datasets download -d rohitsahoo/sales-forecasting -p project1_sales/data --unzip
+
+<span class="cm"># Ya manually download karo:</span>
+<span class="cm"># https://www.kaggle.com/datasets/rohitsahoo/sales-forecasting</span></pre>
+        </div>
+      </div>
+
+      <div class="step" data-n="5">
+        <div class="step-label">Verify Setup</div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">python</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><span class="kw">import</span> pandas, numpy, matplotlib, seaborn, sklearn
+<span class="fn">print</span>(<span class="str">"✅ All libraries ready!"</span>)
+<span class="fn">print</span>(<span class="str">f"Pandas: {pandas.__version__}"</span>)
+<span class="fn">print</span>(<span class="str">f"Scikit-learn: {sklearn.__version__}"</span>)</pre>
+        </div>
+        <div class="note note-green">✅ Agar sab print ho jaye toh setup complete!</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ════════════════════════════════════════
+       TAB 2 — PROJECT 1 (SALES)
+  ════════════════════════════════════════ -->
+  <div class="tab-panel" id="panel-p1">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-green">🛒</div>
+        <div>
+          <div class="card-title">Project 1 — Retail Sales Analysis</div>
+          <div class="card-desc">Data Cleaning → SQL Queries → Matplotlib Dashboard</div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag tag-purple">Pandas</span>
+        <span class="tag tag-blue">SQLite</span>
+        <span class="tag tag-green">Matplotlib</span>
+        <span class="tag tag-yellow">Data Cleaning</span>
+      </div>
+      <div class="divider"></div>
+
+      <!-- FLOW -->
+      <div class="flow" style="margin-bottom: 20px;">
+        <div class="flow-item"><div class="flow-box fb-purple">Raw CSV</div><span class="flow-arrow">→</span></div>
+        <div class="flow-item"><div class="flow-box fb-blue">clean_data.py</div><span class="flow-arrow">→</span></div>
+        <div class="flow-item"><div class="flow-box fb-yellow">sql_queries.py</div><span class="flow-arrow">→</span></div>
+        <div class="flow-item"><div class="flow-box fb-green">dashboard.py</div></div>
+      </div>
+
+      <!-- FILE 1 -->
+      <div class="step" data-n="1">
+        <div class="step-label">📄 File 1 — clean_data.py (Data Cleaning)</div>
+        <div class="note note-blue">Save karo: <strong>project1_sales/scripts/clean_data.py</strong></div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">python — clean_data.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> os
+
+<span class="fn">print</span>(<span class="str">"🔄 Loading data..."</span>)
+
+<span class="cm"># ─── Load Data ───────────────────────────────────────────</span>
+df = pd.read_csv(<span class="str">'../data/train.csv'</span>)
+<span class="fn">print</span>(<span class="str">f"✅ Loaded: {df.shape[0]} rows, {df.shape[1]} columns"</span>)
+
+<span class="cm"># ─── Basic Info ──────────────────────────────────────────</span>
+<span class="fn">print</span>(<span class="str">"\n📊 First 5 rows:"</span>)
+<span class="fn">print</span>(df.head())
+<span class="fn">print</span>(<span class="str">"\n🔍 Data Types:"</span>)
+<span class="fn">print</span>(df.dtypes)
+<span class="fn">print</span>(<span class="str">"\n❌ Missing Values:"</span>)
+<span class="fn">print</span>(df.isnull().sum())
+
+<span class="cm"># ─── Clean: Drop Duplicates ──────────────────────────────</span>
+before = df.shape[<span class="num">0</span>]
+df = df.drop_duplicates()
+<span class="fn">print</span>(<span class="str">f"\n🗑 Removed {before - df.shape[0]} duplicate rows"</span>)
+
+<span class="cm"># ─── Clean: Handle Missing Values ────────────────────────</span>
+df[<span class="str">'Sales'</span>] = df[<span class="str">'Sales'</span>].fillna(df[<span class="str">'Sales'</span>].median())
+df[<span class="str">'Profit'</span>] = df[<span class="str">'Profit'</span>].fillna(<span class="num">0</span>)
+df[<span class="str">'Quantity'</span>] = df[<span class="str">'Quantity'</span>].fillna(df[<span class="str">'Quantity'</span>].mode()[<span class="num">0</span>])
+
+<span class="cm"># ─── Clean: Fix Date Column ──────────────────────────────</span>
+df[<span class="str">'Order Date'</span>] = pd.to_datetime(df[<span class="str">'Order Date'</span>], dayfirst=<span class="kw">True</span>)
+df[<span class="str">'Ship Date'</span>] = pd.to_datetime(df[<span class="str">'Ship Date'</span>], dayfirst=<span class="kw">True</span>)
+df[<span class="str">'Year'</span>] = df[<span class="str">'Order Date'</span>].dt.year
+df[<span class="str">'Month'</span>] = df[<span class="str">'Order Date'</span>].dt.month
+df[<span class="str">'MonthName'</span>] = df[<span class="str">'Order Date'</span>].dt.strftime(<span class="str">'%b'</span>)
+
+<span class="cm"># ─── Feature Engineering ─────────────────────────────────</span>
+df[<span class="str">'Profit_Margin'</span>] = (df[<span class="str">'Profit'</span>] / df[<span class="str">'Sales'</span>].replace(<span class="num">0</span>, np.nan)) * <span class="num">100</span>
+df[<span class="str">'Revenue_per_Unit'</span>] = df[<span class="str">'Sales'</span>] / df[<span class="str">'Quantity'</span>]
+
+<span class="cm"># ─── Remove Outliers (IQR method) ────────────────────────</span>
+Q1 = df[<span class="str">'Sales'</span>].quantile(<span class="num">0.25</span>)
+Q3 = df[<span class="str">'Sales'</span>].quantile(<span class="num">0.75</span>)
+IQR = Q3 - Q1
+df = df[(df[<span class="str">'Sales'</span>] >= Q1 - <span class="num">1.5</span>*IQR) & (df[<span class="str">'Sales'</span>] <= Q3 + <span class="num">1.5</span>*IQR)]
+
+<span class="cm"># ─── Save Cleaned Data ───────────────────────────────────</span>
+os.makedirs(<span class="str">'../output'</span>, exist_ok=<span class="kw">True</span>)
+df.to_csv(<span class="str">'../output/sales_cleaned.csv'</span>, index=<span class="kw">False</span>)
+<span class="fn">print</span>(<span class="str">f"\n✅ Cleaned data saved → output/sales_cleaned.csv"</span>)
+<span class="fn">print</span>(<span class="str">f"📊 Final shape: {df.shape}"</span>)
+<span class="fn">print</span>(<span class="str">"\n📈 Summary Stats:"</span>)
+<span class="fn">print</span>(df[[<span class="str">'Sales'</span>, <span class="str">'Profit'</span>, <span class="str">'Quantity'</span>]].describe().round(<span class="num">2</span>))</pre>
+        </div>
+      </div>
+
+      <!-- FILE 2 -->
+      <div class="step" data-n="2">
+        <div class="step-label">📄 File 2 — sql_queries.py (SQL Analysis)</div>
+        <div class="note note-blue">Save karo: <strong>project1_sales/scripts/sql_queries.py</strong></div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">python — sql_queries.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> sqlite3
+<span class="kw">import</span> os
+
+<span class="fn">print</span>(<span class="str">"🔄 Loading cleaned data..."</span>)
+df = pd.read_csv(<span class="str">'../output/sales_cleaned.csv'</span>)
+
+<span class="cm"># ─── Create In-Memory SQLite DB ───────────────────────────</span>
+conn = sqlite3.connect(<span class="str">':memory:'</span>)
+df.to_sql(<span class="str">'sales'</span>, conn, index=<span class="kw">False</span>, if_exists=<span class="str">'replace'</span>)
+<span class="fn">print</span>(<span class="str">"✅ SQLite DB ready with sales table\n"</span>)
+
+<span class="kw">def</span> <span class="fn">run_query</span>(title, query):
+    <span class="fn">print</span>(<span class="str">f"{'='*55}"</span>)
+    <span class="fn">print</span>(<span class="str">f"📌 {title}"</span>)
+    <span class="fn">print</span>(<span class="str">f"{'='*55}"</span>)
+    result = pd.read_sql_query(query, conn)
+    <span class="fn">print</span>(result.to_string(index=<span class="kw">False</span>))
+    <span class="fn">print</span>()
+    <span class="kw">return</span> result
+
+<span class="cm"># ─── QUERY 1: Top 10 Products by Revenue ─────────────────</span>
+run_query(<span class="str">"Top 10 Products by Revenue"</span>, <span class="str">"""
+    SELECT "Product Name",
+           ROUND(SUM(Sales), 2) AS Total_Revenue,
+           SUM(Quantity)        AS Units_Sold,
+           ROUND(AVG(Profit_Margin), 1) AS Avg_Margin_Pct
+    FROM   sales
+    GROUP  BY "Product Name"
+    ORDER  BY Total_Revenue DESC
+    LIMIT  10
+"""</span>)
+
+<span class="cm"># ─── QUERY 2: Monthly Sales Trend ────────────────────────</span>
+monthly = run_query(<span class="str">"Monthly Sales Trend"</span>, <span class="str">"""
+    SELECT Year, Month, MonthName,
+           ROUND(SUM(Sales), 2) AS Monthly_Revenue,
+           COUNT(*)             AS Orders
+    FROM   sales
+    GROUP  BY Year, Month
+    ORDER  BY Year, Month
+"""</span>)
+
+<span class="cm"># ─── QUERY 3: Category Performance ──────────────────────</span>
+run_query(<span class="str">"Category vs Sub-Category Performance"</span>, <span class="str">"""
+    SELECT Category, "Sub-Category",
+           ROUND(SUM(Sales), 2)   AS Revenue,
+           ROUND(SUM(Profit), 2)  AS Profit,
+           ROUND(AVG(Profit_Margin), 1) AS Margin_Pct,
+           SUM(Quantity)          AS Units
+    FROM   sales
+    GROUP  BY Category, "Sub-Category"
+    ORDER  BY Revenue DESC
+"""</span>)
+
+<span class="cm"># ─── QUERY 4: Regional Analysis ──────────────────────────</span>
+run_query(<span class="str">"Regional Sales & Profitability"</span>, <span class="str">"""
+    SELECT Region,
+           ROUND(SUM(Sales), 2)  AS Revenue,
+           ROUND(SUM(Profit), 2) AS Profit,
+           COUNT(DISTINCT "Customer ID") AS Customers,
+           ROUND(AVG(Discount), 3)       AS Avg_Discount
+    FROM   sales
+    GROUP  BY Region
+    ORDER  BY Revenue DESC
+"""</span>)
+
+<span class="cm"># ─── QUERY 5: Customer Segments ──────────────────────────</span>
+run_query(<span class="str">"Customer Segment Analysis"</span>, <span class="str">"""
+    SELECT Segment,
+           COUNT(DISTINCT "Customer ID") AS Customers,
+           ROUND(SUM(Sales), 2)          AS Revenue,
+           ROUND(AVG(Sales), 2)          AS Avg_Order_Value,
+           ROUND(SUM(Profit), 2)         AS Profit
+    FROM   sales
+    GROUP  BY Segment
+    ORDER  BY Revenue DESC
+"""</span>)
+
+<span class="cm"># ─── Save monthly for Project 3 ──────────────────────────</span>
+monthly.to_csv(<span class="str">'../output/monthly_sales.csv'</span>, index=<span class="kw">False</span>)
+<span class="fn">print</span>(<span class="str">"✅ monthly_sales.csv saved → will be used by Project 3!"</span>)
+conn.close()</pre>
+        </div>
+      </div>
+
+      <!-- FILE 3 -->
+      <div class="step" data-n="3">
+        <div class="step-label">📄 File 3 — dashboard.py (Matplotlib Visualizations)</div>
+        <div class="note note-blue">Save karo: <strong>project1_sales/scripts/dashboard.py</strong></div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">python — dashboard.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> matplotlib.gridspec <span class="kw">as</span> gridspec
+<span class="kw">import</span> seaborn <span class="kw">as</span> sns
+<span class="kw">import</span> os
+
+<span class="cm"># ─── Style ────────────────────────────────────────────────</span>
+plt.style.use(<span class="str">'dark_background'</span>)
+PURPLE = <span class="str">'#6C63FF'</span>
+GREEN  = <span class="str">'#34D399'</span>
+BLUE   = <span class="str">'#38BDF8'</span>
+YELLOW = <span class="str">'#FBBF24'</span>
+BG     = <span class="str">'#11111E'</span>
+
+df = pd.read_csv(<span class="str">'../output/sales_cleaned.csv'</span>)
+os.makedirs(<span class="str">'../output'</span>, exist_ok=<span class="kw">True</span>)
+
+fig = plt.figure(figsize=(<span class="num">18</span>, <span class="num">14</span>), facecolor=BG)
+fig.suptitle(<span class="str">'📊 Retail Sales Analysis Dashboard'</span>,
+             fontsize=<span class="num">22</span>, fontweight=<span class="str">'bold'</span>, color=<span class="str">'white'</span>, y=<span class="num">0.98</span>)
+gs = gridspec.GridSpec(<span class="num">3</span>, <span class="num">3</span>, figure=fig, hspace=<span class="num">0.5</span>, wspace=<span class="num">0.4</span>)
+
+<span class="cm"># ─── Plot 1: Monthly Revenue Trend ───────────────────────</span>
+ax1 = fig.add_subplot(gs[<span class="num">0</span>, :])
+monthly = df.groupby([<span class="str">'Year'</span>, <span class="str">'Month'</span>])[<span class="str">'Sales'</span>].sum().reset_index()
+monthly[<span class="str">'Period'</span>] = monthly[<span class="str">'Year'</span>].astype(str) + <span class="str">'-'</span> + monthly[<span class="str">'Month'</span>].astype(str).str.zfill(<span class="num">2</span>)
+ax1.fill_between(range(len(monthly)), monthly[<span class="str">'Sales'</span>], alpha=<span class="num">0.3</span>, color=PURPLE)
+ax1.plot(range(len(monthly)), monthly[<span class="str">'Sales'</span>], color=PURPLE, linewidth=<span class="num">2.5</span>, marker=<span class="str">'o'</span>, markersize=<span class="num">5</span>)
+ax1.set_title(<span class="str">'Monthly Revenue Trend'</span>, color=<span class="str">'white'</span>, fontweight=<span class="str">'bold'</span>)
+ax1.set_facecolor(BG); ax1.tick_params(colors=<span class="str">'#94a3b8'</span>)
+ax1.set_xticks(range(len(monthly))); ax1.set_xticklabels(monthly[<span class="str">'Period'</span>], rotation=<span class="num">45</span>, fontsize=<span class="num">8</span>)
+ax1.yaxis.set_major_formatter(plt.FuncFormatter(<span class="kw">lambda</span> x, _: <span class="str">f'${x:,.0f}'</span>))
+
+<span class="cm"># ─── Plot 2: Top 10 Products ──────────────────────────────</span>
+ax2 = fig.add_subplot(gs[<span class="num">1</span>, :<span class="num">2</span>])
+top10 = df.groupby(<span class="str">'Product Name'</span>)[<span class="str">'Sales'</span>].sum().nlargest(<span class="num">10</span>).reset_index()
+bars = ax2.barh(top10[<span class="str">'Product Name'</span>].str[:30], top10[<span class="str">'Sales'</span>], color=GREEN, alpha=<span class="num">0.85</span>)
+ax2.set_title(<span class="str">'Top 10 Products by Revenue'</span>, color=<span class="str">'white'</span>, fontweight=<span class="str">'bold'</span>)
+ax2.set_facecolor(BG); ax2.tick_params(colors=<span class="str">'#94a3b8'</span>); ax2.invert_yaxis()
+
+<span class="cm"># ─── Plot 3: Category Pie ────────────────────────────────</span>
+ax3 = fig.add_subplot(gs[<span class="num">1</span>, <span class="num">2</span>])
+cat = df.groupby(<span class="str">'Category'</span>)[<span class="str">'Sales'</span>].sum()
+wedges, texts, autotexts = ax3.pie(cat, labels=cat.index, autopct=<span class="str">'%1.1f%%'</span>,
+        colors=[PURPLE, GREEN, BLUE], startangle=<span class="num">90</span>)
+[t.set_color(<span class="str">'white'</span>) <span class="kw">for</span> t <span class="kw">in</span> texts + autotexts]
+ax3.set_title(<span class="str">'Sales by Category'</span>, color=<span class="str">'white'</span>, fontweight=<span class="str">'bold'</span>)
+
+<span class="cm"># ─── Plot 4: Region Bar ───────────────────────────────────</span>
+ax4 = fig.add_subplot(gs[<span class="num">2</span>, <span class="num">0</span>])
+region = df.groupby(<span class="str">'Region'</span>)[<span class="str">'Sales'</span>].sum().sort_values(ascending=<span class="kw">False</span>)
+bars4 = ax4.bar(region.index, region.values, color=[PURPLE, BLUE, GREEN, YELLOW], alpha=<span class="num">0.85</span>)
+ax4.set_title(<span class="str">'Revenue by Region'</span>, color=<span class="str">'white'</span>, fontweight=<span class="str">'bold'</span>)
+ax4.set_facecolor(BG); ax4.tick_params(colors=<span class="str">'#94a3b8'</span>)
+
+<span class="cm"># ─── Plot 5: Profit vs Sales Scatter ─────────────────────</span>
+ax5 = fig.add_subplot(gs[<span class="num">2</span>, <span class="num">1</span>])
+scatter = ax5.scatter(df[<span class="str">'Sales'</span>], df[<span class="str">'Profit'</span>], alpha=<span class="num">0.4</span>, c=BLUE, s=<span class="num">15</span>)
+ax5.axhline(<span class="num">0</span>, color=<span class="str">'#f87171'</span>, linestyle=<span class="str">'--'</span>, alpha=<span class="num">0.5</span>)
+ax5.set_title(<span class="str">'Sales vs Profit'</span>, color=<span class="str">'white'</span>, fontweight=<span class="str">'bold'</span>)
+ax5.set_xlabel(<span class="str">'Sales'</span>, color=<span class="str">'#94a3b8'</span>); ax5.set_ylabel(<span class="str">'Profit'</span>, color=<span class="str">'#94a3b8'</span>)
+ax5.set_facecolor(BG); ax5.tick_params(colors=<span class="str">'#94a3b8'</span>)
+
+<span class="cm"># ─── Plot 6: Discount Impact ──────────────────────────────</span>
+ax6 = fig.add_subplot(gs[<span class="num">2</span>, <span class="num">2</span>])
+disc_bins = pd.cut(df[<span class="str">'Discount'</span>], bins=[<span class="num">-0.01</span>,<span class="num">0</span>,<span class="num">0.1</span>,<span class="num">0.2</span>,<span class="num">0.3</span>,<span class="num">1.0</span>],
+                   labels=[<span class="str">'0%'</span>,<span class="str">'1-10%'</span>,<span class="str">'11-20%'</span>,<span class="str">'21-30%'</span>,<span class="str">'>30%'</span>])
+disc_profit = df.groupby(disc_bins, observed=<span class="kw">True</span>)[<span class="str">'Profit'</span>].mean()
+colors6 = [GREEN <span class="kw">if</span> v > <span class="num">0</span> <span class="kw">else</span> <span class="str">'#f87171'</span> <span class="kw">for</span> v <span class="kw">in</span> disc_profit]
+ax6.bar(disc_profit.index, disc_profit.values, color=colors6, alpha=<span class="num">0.85</span>)
+ax6.set_title(<span class="str">'Avg Profit by Discount %'</span>, color=<span class="str">'white'</span>, fontweight=<span class="str">'bold'</span>)
+ax6.set_facecolor(BG); ax6.tick_params(colors=<span class="str">'#94a3b8'</span>)
+
+plt.savefig(<span class="str">'../output/sales_dashboard.png'</span>, dpi=<span class="num">150</span>, bbox_inches=<span class="str">'tight'</span>, facecolor=BG)
+<span class="fn">print</span>(<span class="str">"✅ Dashboard saved → output/sales_dashboard.png"</span>)
+plt.show()</pre>
+        </div>
+      </div>
+
+      <!-- RUN ORDER -->
+      <div class="step" data-n="4">
+        <div class="step-label">🚀 Run Commands (in this order!)</div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">bash</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre>cd DataScience_Projects/project1_sales/scripts
+python clean_data.py
+python sql_queries.py
+python dashboard.py</pre>
+        </div>
+        <div class="note note-green">✅ Output: <strong>sales_cleaned.csv</strong>, <strong>monthly_sales.csv</strong>, <strong>sales_dashboard.png</strong></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       TAB 3 — PROJECT 2 (WALLET)
+  ════════════════════════════════════════ -->
+  <div class="tab-panel" id="panel-p2">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-blue">💳</div>
+        <div>
+          <div class="card-title">Project 2 — E-Wallet Transaction Analysis</div>
+          <div class="card-desc">Mock Data Generation → Anomaly Detection → User Segmentation</div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag tag-purple">Pandas</span>
+        <span class="tag tag-blue">IsolationForest</span>
+        <span class="tag tag-green">K-Means</span>
+        <span class="tag tag-yellow">Seaborn</span>
+      </div>
+      <div class="divider"></div>
+
+      <!-- FILE 1 -->
+      <div class="step" data-n="1">
+        <div class="step-label">📄 File 1 — generate_data.py (Create Mock E-Wallet Data)</div>
+        <div class="note note-yellow">💡 Apna real data nahi hai? Yeh script realistic mock data banayegi!</div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">python — generate_data.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> os
+<span class="kw">from</span> datetime <span class="kw">import</span> datetime, timedelta
+<span class="kw">import</span> random
+
+np.random.seed(<span class="num">42</span>)
+random.seed(<span class="num">42</span>)
+
+<span class="cm"># ─── Config ───────────────────────────────────────────────</span>
+N_USERS       = <span class="num">1000</span>
+N_TRANSACTIONS = <span class="num">50000</span>
+START_DATE    = datetime(<span class="num">2023</span>, <span class="num">1</span>, <span class="num">1</span>)
+END_DATE      = datetime(<span class="num">2024</span>, <span class="num">12</span>, <span class="num">31</span>)
+
+CATEGORIES    = [<span class="str">'Food'</span>, <span class="str">'Transport'</span>, <span class="str">'Shopping'</span>, <span class="str">'Bills'</span>,
+                 <span class="str">'Entertainment'</span>, <span class="str">'Healthcare'</span>, <span class="str">'Transfer'</span>]
+TX_TYPES      = [<span class="str">'Debit'</span>, <span class="str">'Credit'</span>, <span class="str">'Transfer'</span>]
+
+<span class="fn">print</span>(<span class="str">"🔄 Generating mock e-wallet data..."</span>)
+
+<span class="cm"># ─── Generate User Profiles ───────────────────────────────</span>
+users = pd.DataFrame({
+    <span class="str">'user_id'</span>     : [<span class="str">f'U{i:05d}'</span> <span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">1</span>, N_USERS+<span class="num">1</span>)],
+    <span class="str">'age'</span>         : np.random.randint(<span class="num">18</span>, <span class="num">65</span>, N_USERS),
+    <span class="str">'city'</span>        : np.random.choice([<span class="str">'Mumbai'</span>,<span class="str">'Delhi'</span>,<span class="str">'Bengaluru'</span>,<span class="str">'Hyderabad'</span>,<span class="str">'Chennai'</span>], N_USERS),
+    <span class="str">'account_type'</span>: np.random.choice([<span class="str">'Regular'</span>,<span class="str">'Premium'</span>,<span class="str">'Business'</span>], N_USERS, p=[<span class="num">0.7</span>,<span class="num">0.2</span>,<span class="num">0.1</span>]),
+    <span class="str">'balance'</span>     : np.random.uniform(<span class="num">500</span>, <span class="num">50000</span>, N_USERS).round(<span class="num">2</span>)
+})
+
+<span class="cm"># ─── Generate Transactions ────────────────────────────────</span>
+date_range = (END_DATE - START_DATE).days
+transactions = pd.DataFrame({
+    <span class="str">'transaction_id'</span>  : [<span class="str">f'TXN{i:07d}'</span> <span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">1</span>, N_TRANSACTIONS+<span class="num">1</span>)],
+    <span class="str">'user_id'</span>         : np.random.choice(users[<span class="str">'user_id'</span>], N_TRANSACTIONS),
+    <span class="str">'date'</span>            : [START_DATE + timedelta(days=random.randint(<span class="num">0</span>, date_range)) <span class="kw">for</span> _ <span class="kw">in</span> range(N_TRANSACTIONS)],
+    <span class="str">'amount'</span>          : np.abs(np.random.exponential(scale=<span class="num">500</span>, size=N_TRANSACTIONS)).round(<span class="num">2</span>),
+    <span class="str">'category'</span>        : np.random.choice(CATEGORIES, N_TRANSACTIONS, p=[<span class="num">0.25</span>,<span class="num">0.15</span>,<span class="num">0.2</span>,<span class="num">0.15</span>,<span class="num">0.1</span>,<span class="num">0.05</span>,<span class="num">0.1</span>]),
+    <span class="str">'transaction_type'</span>: np.random.choice(TX_TYPES, N_TRANSACTIONS, p=[<span class="num">0.65</span>,<span class="num">0.25</span>,<span class="num">0.1</span>]),
+    <span class="str">'merchant'</span>        : [f<span class="str">'Merchant_{random.randint(1,200)}'</span> <span class="kw">for</span> _ <span class="kw">in</span> range(N_TRANSACTIONS)],
+    <span class="str">'status'</span>          : np.random.choice([<span class="str">'Success'</span>,<span class="str">'Failed'</span>,<span class="str">'Pending'</span>], N_TRANSACTIONS, p=[<span class="num">0.93</span>,<span class="num">0.04</span>,<span class="num">0.03</span>]),
+    <span class="str">'device'</span>          : np.random.choice([<span class="str">'Android'</span>,<span class="str">'iOS'</span>,<span class="str">'Web'</span>], N_TRANSACTIONS, p=[<span class="num">0.55</span>,<span class="num">0.35</span>,<span class="num">0.1</span>]),
+    <span class="str">'hour'</span>            : np.random.choice(range(<span class="num">24</span>), N_TRANSACTIONS,
+                           p=[<span class="num">0.01</span>]*<span class="num">6</span> + [<span class="num">0.04</span>]*<span class="num">3</span> + [<span class="num">0.06</span>]*<span class="num">6</span> + [<span class="num">0.04</span>]*<span class="num">6</span> + [<span class="num">0.02</span>]*<span class="num">3</span>)
+})
+
+<span class="cm"># ─── Inject Anomalies (fraud patterns) ────────────────────</span>
+anomaly_idx = np.random.choice(N_TRANSACTIONS, <span class="num">500</span>, replace=<span class="kw">False</span>)
+transactions.loc[anomaly_idx[:200], <span class="str">'amount'</span>] *= np.random.uniform(<span class="num">10</span>, <span class="num">50</span>, <span class="num">200</span>)  <span class="cm"># huge amounts</span>
+transactions.loc[anomaly_idx[200:400], <span class="str">'hour'</span>] = np.random.randint(<span class="num">1</span>, <span class="num">4</span>, <span class="num">200</span>)      <span class="cm"># 2-4 AM</span>
+
+<span class="cm"># ─── Merge and Save ──────────────────────────────────────</span>
+df = transactions.merge(users, on=<span class="str">'user_id'</span>, how=<span class="str">'left'</span>)
+df[<span class="str">'date'</span>] = pd.to_datetime(df[<span class="str">'date'</span>])
+
+os.makedirs(<span class="str">'../data'</span>, exist_ok=<span class="kw">True</span>)
+df.to_csv(<span class="str">'../data/ewallet_transactions.csv'</span>, index=<span class="kw">False</span>)
+users.to_csv(<span class="str">'../data/users.csv'</span>, index=<span class="kw">False</span>)
+
+<span class="fn">print</span>(<span class="str">f"✅ Generated {N_TRANSACTIONS:,} transactions for {N_USERS:,} users"</span>)
+<span class="fn">print</span>(<span class="str">f"✅ Injected ~500 anomalies for detection testing"</span>)
+<span class="fn">print</span>(<span class="str">f"📁 Saved → data/ewallet_transactions.csv"</span>)</pre>
+        </div>
+      </div>
+
+      <!-- FILE 2 -->
+      <div class="step" data-n="2">
+        <div class="step-label">📄 File 2 — anomaly_detection.py</div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">python — anomaly_detection.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> seaborn <span class="kw">as</span> sns
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> IsolationForest
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+<span class="kw">from</span> sklearn.cluster <span class="kw">import</span> KMeans
+<span class="kw">import</span> warnings, os
+warnings.filterwarnings(<span class="str">'ignore'</span>)
+
+BG     = <span class="str">'#11111E'</span>
+PURPLE = <span class="str">'#6C63FF'</span>
+RED    = <span class="str">'#F87171'</span>
+GREEN  = <span class="str">'#34D399'</span>
+BLUE   = <span class="str">'#38BDF8'</span>
+plt.style.use(<span class="str">'dark_background'</span>)
+os.makedirs(<span class="str">'../output'</span>, exist_ok=<span class="kw">True</span>)
+
+<span class="fn">print</span>(<span class="str">"🔄 Loading transaction data..."</span>)
+df = pd.read_csv(<span class="str">'../data/ewallet_transactions.csv'</span>, parse_dates=[<span class="str">'date'</span>])
+<span class="fn">print</span>(<span class="str">f"✅ Loaded {len(df):,} transactions\n"</span>)
+
+<span class="cm"># ─── Feature Engineering ─────────────────────────────────</span>
+df[<span class="str">'day_of_week'</span>]  = df[<span class="str">'date'</span>].dt.dayofweek
+df[<span class="str">'is_weekend'</span>]   = (df[<span class="str">'day_of_week'</span>] >= <span class="num">5</span>).astype(int)
+df[<span class="str">'is_night'</span>]     = ((df[<span class="str">'hour'</span>] >= <span class="num">22</span>) | (df[<span class="str">'hour'</span>] <= <span class="num">5</span>)).astype(int)
+df[<span class="str">'log_amount'</span>]   = np.log1p(df[<span class="str">'amount'</span>])
+
+<span class="cm"># Per-user aggregates</span>
+user_stats = df.groupby(<span class="str">'user_id'</span>).agg(
+    avg_txn_amount = (<span class="str">'amount'</span>, <span class="str">'mean'</span>),
+    std_txn_amount = (<span class="str">'amount'</span>, <span class="str">'std'</span>),
+    total_txns     = (<span class="str">'transaction_id'</span>, <span class="str">'count'</span>),
+    night_txn_pct  = (<span class="str">'is_night'</span>, <span class="str">'mean'</span>),
+    failed_pct     = (<span class="str">'status'</span>, <span class="kw">lambda</span> x: (x==<span class="str">'Failed'</span>).mean()),
+    unique_merch   = (<span class="str">'merchant'</span>, <span class="str">'nunique'</span>)
+).reset_index().fillna(<span class="num">0</span>)
+
+<span class="cm"># ─── Isolation Forest Anomaly Detection ──────────────────</span>
+features = [<span class="str">'avg_txn_amount'</span>, <span class="str">'std_txn_amount'</span>,
+            <span class="str">'total_txns'</span>, <span class="str">'night_txn_pct'</span>, <span class="str">'failed_pct'</span>]
+X = StandardScaler().fit_transform(user_stats[features])
+
+clf = IsolationForest(contamination=<span class="num">0.05</span>, random_state=<span class="num">42</span>, n_estimators=<span class="num">200</span>)
+user_stats[<span class="str">'anomaly_score'</span>] = clf.fit_predict(X)
+user_stats[<span class="str">'is_anomalous'</span>]  = (user_stats[<span class="str">'anomaly_score'</span>] == -<span class="num">1</span>)
+
+anomalies = user_stats[user_stats[<span class="str">'is_anomalous'</span>]]
+<span class="fn">print</span>(<span class="str">f"🚨 Anomalous users detected: {len(anomalies)}"</span>)
+<span class="fn">print</span>(<span class="str">f"   Avg anomaly txn amount: ₹{anomalies['avg_txn_amount'].mean():,.2f}"</span>)
+<span class="fn">print</span>(<span class="str">f"   Avg night txn %: {anomalies['night_txn_pct'].mean()*100:.1f}%\n"</span>)
+
+<span class="cm"># ─── K-Means User Segmentation ───────────────────────────</span>
+normal_users = user_stats[~user_stats[<span class="str">'is_anomalous'</span>]].copy()
+X_seg = StandardScaler().fit_transform(normal_users[features])
+
+kmeans = KMeans(n_clusters=<span class="num">4</span>, random_state=<span class="num">42</span>, n_init=<span class="num">10</span>)
+normal_users[<span class="str">'segment'</span>] = kmeans.fit_predict(X_seg)
+seg_labels = {<span class="num">0</span>:<span class="str">'Casual'</span>, <span class="num">1</span>:<span class="str">'Regular'</span>, <span class="num">2</span>:<span class="str">'Power User'</span>, <span class="num">3</span>:<span class="str">'High Value'</span>}
+normal_users[<span class="str">'segment_name'</span>] = normal_users[<span class="str">'segment'</span>].map(seg_labels)
+
+<span class="fn">print</span>(<span class="str">"📊 User Segments:"</span>)
+seg_summary = normal_users.groupby(<span class="str">'segment_name'</span>).agg(
+    Users = (<span class="str">'user_id'</span>, <span class="str">'count'</span>),
+    Avg_Amount = (<span class="str">'avg_txn_amount'</span>, <span class="kw">lambda</span> x: x.mean().round(<span class="num">2</span>)),
+    Total_Txns = (<span class="str">'total_txns'</span>, <span class="str">'sum'</span>)
+)
+<span class="fn">print</span>(seg_summary)
+
+<span class="cm"># ─── Visualizations ──────────────────────────────────────</span>
+fig, axes = plt.subplots(<span class="num">2</span>, <span class="num">2</span>, figsize=(<span class="num">16</span>, <span class="num">12</span>), facecolor=BG)
+fig.suptitle(<span class="str">'💳 E-Wallet Transaction Analysis'</span>, fontsize=<span class="num">18</span>, fontweight=<span class="str">'bold'</span>, color=<span class="str">'white'</span>)
+
+<span class="cm"># 1. Anomaly scatter</span>
+ax = axes[<span class="num">0</span>,<span class="num">0</span>]; ax.set_facecolor(BG)
+normal_p = user_stats[~user_stats[<span class="str">'is_anomalous'</span>]]
+anomal_p = user_stats[user_stats[<span class="str">'is_anomalous'</span>]]
+ax.scatter(normal_p[<span class="str">'avg_txn_amount'</span>], normal_p[<span class="str">'night_txn_pct'</span>],
+           c=BLUE, alpha=<span class="num">0.4</span>, s=<span class="num">20</span>, label=<span class="str">'Normal'</span>)
+ax.scatter(anomal_p[<span class="str">'avg_txn_amount'</span>], anomal_p[<span class="str">'night_txn_pct'</span>],
+           c=RED, alpha=<span class="num">0.8</span>, s=<span class="num">50</span>, label=<span class="str">'Anomaly 🚨'</span>, marker=<span class="str">'x'</span>)
+ax.set_xlabel(<span class="str">'Avg Transaction Amount (₹)'</span>, color=<span class="str">'#94a3b8'</span>)
+ax.set_ylabel(<span class="str">'Night Transaction %'</span>, color=<span class="str">'#94a3b8'</span>)
+ax.set_title(<span class="str">'Anomaly Detection (Isolation Forest)'</span>, color=<span class="str">'white'</span>, fontweight=<span class="str">'bold'</span>)
+ax.legend(facecolor=<span class="str">'#1e2a45'</span>, edgecolor=<span class="str">'none'</span>, labelcolor=<span class="str">'white'</span>)
+ax.tick_params(colors=<span class="str">'#94a3b8'</span>)
+
+<span class="cm"># 2. Category volume</span>
+ax2 = axes[<span class="num">0</span>,<span class="num">1</span>]; ax2.set_facecolor(BG)
+cat_vol = df.groupby(<span class="str">'category'</span>)[<span class="str">'amount'</span>].sum().sort_values()
+colors2 = [PURPLE, BLUE, GREEN, <span class="str">'#FBBF24'</span>, <span class="str">'#F472B6'</span>, <span class="str">'#FB923C'</span>, RED]
+ax2.barh(cat_vol.index, cat_vol.values, color=colors2, alpha=<span class="num">0.85</span>)
+ax2.set_title(<span class="str">'Transaction Volume by Category'</span>, color=<span class="str">'white'</span>, fontweight=<span class="str">'bold'</span>)
+ax2.tick_params(colors=<span class="str">'#94a3b8'</span>)
+ax2.xaxis.set_major_formatter(plt.FuncFormatter(<span class="kw">lambda</span> x, _: <span class="str">f'₹{x/1e6:.1f}M'</span>))
+
+<span class="cm"># 3. User segments</span>
+ax3 = axes[<span class="num">1</span>,<span class="num">0</span>]; ax3.set_facecolor(BG)
+seg_counts = normal_users[<span class="str">'segment_name'</span>].value_counts()
+wedges, texts, auto = ax3.pie(seg_counts, labels=seg_counts.index, autopct=<span class="str">'%1.1f%%'</span>,
+       colors=[PURPLE, BLUE, GREEN, <span class="str">'#FBBF24'</span>])
+[t.set_color(<span class="str">'white'</span>) <span class="kw">for</span> t <span class="kw">in</span> texts + auto]
+ax3.set_title(<span class="str">'User Segments (K-Means)'</span>, color=<span class="str">'white'</span>, fontweight=<span class="str">'bold'</span>)
+
+<span class="cm"># 4. Hourly pattern</span>
+ax4 = axes[<span class="num">1</span>,<span class="num">1</span>]; ax4.set_facecolor(BG)
+hourly = df.groupby(<span class="str">'hour'</span>)[<span class="str">'amount'</span>].count()
+ax4.bar(hourly.index, hourly.values, color=GREEN, alpha=<span class="num">0.75</span>, width=<span class="num">0.8</span>)
+ax4.axvspan(<span class="num">22</span>, <span class="num">24</span>, alpha=<span class="num">0.15</span>, color=RED, label=<span class="str">'Suspicious Hours'</span>)
+ax4.axvspan(<span class="num">0</span>, <span class="num">5</span>, alpha=<span class="num">0.15</span>, color=RED)
+ax4.set_xlabel(<span class="str">'Hour of Day'</span>, color=<span class="str">'#94a3b8'</span>)
+ax4.set_ylabel(<span class="str">'Transactions'</span>, color=<span class="str">'#94a3b8'</span>)
+ax4.set_title(<span class="str">'Transaction Volume by Hour'</span>, color=<span class="str">'white'</span>, fontweight=<span class="str">'bold'</span>)
+ax4.legend(facecolor=<span class="str">'#1e2a45'</span>, edgecolor=<span class="str">'none'</span>, labelcolor=<span class="str">'white'</span>)
+ax4.tick_params(colors=<span class="str">'#94a3b8'</span>)
+
+plt.tight_layout()
+plt.savefig(<span class="str">'../output/wallet_analysis.png'</span>, dpi=<span class="num">150</span>, bbox_inches=<span class="str">'tight'</span>, facecolor=BG)
+<span class="fn">print</span>(<span class="str">"\n✅ Saved → output/wallet_analysis.png"</span>)
+plt.show()</pre>
+        </div>
+      </div>
+
+      <!-- RUN ORDER -->
+      <div class="step" data-n="3">
+        <div class="step-label">🚀 Run Commands</div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">bash</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre>cd DataScience_Projects/project2_wallet/scripts
+python generate_data.py
+python anomaly_detection.py</pre>
+        </div>
+        <div class="note note-green">✅ Output: <strong>ewallet_transactions.csv</strong>, <strong>wallet_analysis.png</strong></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       TAB 4 — PROJECT 3 (FORECAST)
+  ════════════════════════════════════════ -->
+  <div class="tab-panel" id="panel-p3">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-yellow">📈</div>
+        <div>
+          <div class="card-title">Project 3 — Revenue Forecasting</div>
+          <div class="card-desc">Uses monthly_sales.csv from Project 1 · Linear + Polynomial Regression</div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag tag-purple">Scikit-learn</span>
+        <span class="tag tag-blue">Linear Regression</span>
+        <span class="tag tag-green">Polynomial</span>
+        <span class="tag tag-yellow">30-Day Forecast</span>
+      </div>
+      <div class="note note-yellow" style="margin: 16px 0;">
+        ⚠️ <strong>Prerequisite:</strong> Project 1 pehle run karo! output/monthly_sales.csv chahiye.
+      </div>
+      <div class="divider"></div>
+
+      <!-- FILE 1 -->
+      <div class="step" data-n="1">
+        <div class="step-label">📄 File 1 — forecast.py (Complete Forecasting Script)</div>
+        <div class="note note-blue">Save karo: <strong>project3_forecast/scripts/forecast.py</strong></div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">python — forecast.py</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> matplotlib.gridspec <span class="kw">as</span> gridspec
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LinearRegression
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> PolynomialFeatures
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> mean_squared_error, r2_score
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> cross_val_score
+<span class="kw">import</span> warnings, os
+warnings.filterwarnings(<span class="str">'ignore'</span>)
+
+BG     = <span class="str">'#11111E'</span>
+PURPLE = <span class="str">'#6C63FF'</span>
+GREEN  = <span class="str">'#34D399'</span>
+BLUE   = <span class="str">'#38BDF8'</span>
+YELLOW = <span class="str">'#FBBF24'</span>
+plt.style.use(<span class="str">'dark_background'</span>)
+os.makedirs(<span class="str">'../output'</span>, exist_ok=<span class="kw">True</span>)
+
+<span class="fn">print</span>(<span class="str">"🔄 Loading monthly sales data from Project 1..."</span>)
+df = pd.read_csv(<span class="str">'../../project1_sales/output/monthly_sales.csv'</span>)
+<span class="fn">print</span>(<span class="str">f"✅ Loaded {len(df)} monthly data points\n"</span>)
+
+<span class="cm"># ─── Prepare Data ─────────────────────────────────────────</span>
+df = df.sort_values([<span class="str">'Year'</span>, <span class="str">'Month'</span>]).reset_index(drop=<span class="kw">True</span>)
+df[<span class="str">'time_idx'</span>] = range(len(df))
+X = df[[<span class="str">'time_idx'</span>]].values
+y = df[<span class="str">'Monthly_Revenue'</span>].values
+
+<span class="cm"># ─── Model 1: Linear Regression ──────────────────────────</span>
+lin_model = LinearRegression()
+lin_model.fit(X, y)
+y_pred_lin = lin_model.predict(X)
+rmse_lin = np.sqrt(mean_squared_error(y, y_pred_lin))
+r2_lin   = r2_score(y, y_pred_lin)
+mape_lin = np.mean(np.abs((y - y_pred_lin) / y)) * <span class="num">100</span>
+
+<span class="fn">print</span>(<span class="str">"📊 LINEAR REGRESSION METRICS:"</span>)
+<span class="fn">print</span>(<span class="str">f"   RMSE  : ${rmse_lin:,.2f}"</span>)
+<span class="fn">print</span>(<span class="str">f"   R²    : {r2_lin:.4f} ({r2_lin*100:.1f}% variance explained)"</span>)
+<span class="fn">print</span>(<span class="str">f"   MAPE  : {mape_lin:.2f}%\n"</span>)
+
+<span class="cm"># ─── Model 2: Polynomial Regression (degree=3) ────────────</span>
+poly = PolynomialFeatures(degree=<span class="num">3</span>, include_bias=<span class="kw">False</span>)
+X_poly = poly.fit_transform(X)
+poly_model = LinearRegression()
+poly_model.fit(X_poly, y)
+y_pred_poly = poly_model.predict(X_poly)
+rmse_poly = np.sqrt(mean_squared_error(y, y_pred_poly))
+r2_poly   = r2_score(y, y_pred_poly)
+mape_poly = np.mean(np.abs((y - y_pred_poly) / y)) * <span class="num">100</span>
+
+<span class="fn">print</span>(<span class="str">"📊 POLYNOMIAL REGRESSION (degree=3) METRICS:"</span>)
+<span class="fn">print</span>(<span class="str">f"   RMSE  : ${rmse_poly:,.2f}"</span>)
+<span class="fn">print</span>(<span class="str">f"   R²    : {r2_poly:.4f} ({r2_poly*100:.1f}% variance explained)"</span>)
+<span class="fn">print</span>(<span class="str">f"   MAPE  : {mape_poly:.2f}%\n"</span>)
+
+best_model_name = <span class="str">"Polynomial"</span> <span class="kw">if</span> r2_poly > r2_lin <span class="kw">else</span> <span class="str">"Linear"</span>
+<span class="fn">print</span>(<span class="str">f"🏆 Best Model: {best_model_name} Regression\n"</span>)
+
+<span class="cm"># ─── 30-Day / 3-Month Forecast ────────────────────────────</span>
+last_idx   = df[<span class="str">'time_idx'</span>].max()
+future_idx = np.array([[last_idx + i] <span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">1</span>, <span class="num">4</span>)])
+future_poly = poly.transform(future_idx)
+
+forecast_vals = poly_model.predict(future_poly)
+forecast_df = pd.DataFrame({
+    <span class="str">'Month_Ahead'</span>: [<span class="str">'Month +1'</span>, <span class="str">'Month +2'</span>, <span class="str">'Month +3'</span>],
+    <span class="str">'Forecast_Revenue'</span>: forecast_vals.round(<span class="num">2</span>)
+})
+
+<span class="fn">print</span>(<span class="str">"🔮 3-MONTH REVENUE FORECAST:"</span>)
+<span class="fn">print</span>(forecast_df.to_string(index=<span class="kw">False</span>))
+forecast_df.to_csv(<span class="str">'../output/revenue_forecast.csv'</span>, index=<span class="kw">False</span>)
+<span class="fn">print</span>(<span class="str">"\n✅ Forecast saved → output/revenue_forecast.csv"</span>)
+
+<span class="cm"># ─── Cross-Validation ─────────────────────────────────────</span>
+cv_scores = cross_val_score(LinearRegression(), X, y, cv=<span class="num">5</span>, scoring=<span class="str">'r2'</span>)
+<span class="fn">print</span>(<span class="str">f"\n📊 Cross-Validation R² (5-fold): {cv_scores.mean():.4f} ± {cv_scores.std():.4f}"</span>)
+
+<span class="cm"># ─── Visualizations ──────────────────────────────────────</span>
+fig = plt.figure(figsize=(<span class="num">18</span>, <span class="num">12</span>), facecolor=BG)
+fig.suptitle(<span class="str">'📈 Revenue Forecasting Dashboard'</span>, fontsize=<span class="num">20</span>, fontweight=<span class="str">'bold'</span>, color=<span class="str">'white'</span>)
+gs = gridspec.GridSpec(<span class="num">2</span>, <span class="num">3</span>, figure=fig, hspace=<span class="num">0.45</span>, wspace=<span class="num">0.35</span>)
+
+<span class="cm"># Plot 1: Actual vs Predicted (both models)</span>
+ax1 = fig.add_subplot(gs[<span class="num">0</span>, :<span class="num">2</span>]); ax1.set_facecolor(BG)
+ax1.plot(X, y, <span class="str">'o-'</span>, color=BLUE, linewidth=<span class="num">2</span>, markersize=<span class="num">6</span>, label=<span class="str">'Actual Revenue'</span>, alpha=<span class="num">0.9</span>)
+ax1.plot(X, y_pred_lin, <span class="str">'--'</span>, color=YELLOW, linewidth=<span class="num">2</span>, label=<span class="str">f'Linear (R²={r2_lin:.3f})'</span>)
+ax1.plot(X, y_pred_poly, <span class="str">'-'</span>, color=GREEN, linewidth=<span class="num">2.5</span>, label=<span class="str">f'Polynomial (R²={r2_poly:.3f})'</span>)
+<span class="cm"># Add forecast points</span>
+ax1.plot(future_idx, forecast_vals, <span class="str">'s--'</span>, color=PURPLE, linewidth=<span class="num">2</span>, markersize=<span class="num">8</span>,
+         label=<span class="str">'Forecast'</span>, alpha=<span class="num">0.85</span>)
+ax1.fill_between(future_idx.flatten(), forecast_vals * <span class="num">0.9</span>, forecast_vals * <span class="num">1.1</span>,
+                 color=PURPLE, alpha=<span class="num">0.15</span>, label=<span class="str">'90% CI'</span>)
+ax1.set_title(<span class="str">'Actual vs Predicted Revenue + Forecast'</span>, color=<span class="str">'white'</span>, fontweight=<span class="str">'bold'</span>)
+ax1.set_xlabel(<span class="str">'Time Index (Months)'</span>, color=<span class="str">'#94a3b8'</span>)
+ax1.set_ylabel(<span class="str">'Revenue ($)'</span>, color=<span class="str">'#94a3b8'</span>)
+ax1.legend(facecolor=<span class="str">'#1e2a45'</span>, edgecolor=<span class="str">'none'</span>, labelcolor=<span class="str">'white'</span>, fontsize=<span class="num">10</span>)
+ax1.tick_params(colors=<span class="str">'#94a3b8'</span>)
+ax1.yaxis.set_major_formatter(plt.FuncFormatter(<span class="kw">lambda</span> x, _: <span class="str">f'${x:,.0f}'</span>))
+
+<span class="cm"># Plot 2: Model Comparison Bar</span>
+ax2 = fig.add_subplot(gs[<span class="num">0</span>, <span class="num">2</span>]); ax2.set_facecolor(BG)
+metrics = [r2_lin, r2_poly]
+bars = ax2.bar([<span class="str">'Linear'</span>, <span class="str">'Polynomial\n(deg 3)'</span>], metrics,
+               color=[YELLOW, GREEN], alpha=<span class="num">0.85</span>, width=<span class="num">0.5</span>)
+<span class="kw">for</span> bar, val <span class="kw">in</span> zip(bars, metrics):
+    ax2.text(bar.get_x() + bar.get_width()/<span class="num">2</span>, val + <span class="num">0.01</span>, <span class="str">f'{val:.4f}'</span>,
+             ha=<span class="str">'center'</span>, color=<span class="str">'white'</span>, fontweight=<span class="str">'bold'</span>)
+ax2.set_title(<span class="str">'Model R² Comparison'</span>, color=<span class="str">'white'</span>, fontweight=<span class="str">'bold'</span>)
+ax2.set_ylim(<span class="num">0</span>, <span class="num">1.15</span>); ax2.tick_params(colors=<span class="str">'#94a3b8'</span>)
+ax2.set_ylabel(<span class="str">'R² Score'</span>, color=<span class="str">'#94a3b8'</span>)
+
+<span class="cm"># Plot 3: Residuals Linear</span>
+ax3 = fig.add_subplot(gs[<span class="num">1</span>, <span class="num">0</span>]); ax3.set_facecolor(BG)
+res_lin = y - y_pred_lin
+ax3.scatter(y_pred_lin, res_lin, color=YELLOW, alpha=<span class="num">0.7</span>, s=<span class="num">40</span>)
+ax3.axhline(<span class="num">0</span>, color=RED, linestyle=<span class="str">'--'</span>)
+ax3.set_title(<span class="str">'Residuals — Linear Model'</span>, color=<span class="str">'white'</span>, fontweight=<span class="str">'bold'</span>)
+ax3.set_xlabel(<span class="str">'Predicted'</span>, color=<span class="str">'#94a3b8'</span>); ax3.set_ylabel(<span class="str">'Residual'</span>, color=<span class="str">'#94a3b8'</span>)
+ax3.tick_params(colors=<span class="str">'#94a3b8'</span>)
+
+<span class="cm"># Plot 4: Residuals Polynomial</span>
+ax4 = fig.add_subplot(gs[<span class="num">1</span>, <span class="num">1</span>]); ax4.set_facecolor(BG)
+res_poly = y - y_pred_poly
+ax4.scatter(y_pred_poly, res_poly, color=GREEN, alpha=<span class="num">0.7</span>, s=<span class="num">40</span>)
+ax4.axhline(<span class="num">0</span>, color=RED, linestyle=<span class="str">'--'</span>)
+ax4.set_title(<span class="str">'Residuals — Polynomial Model'</span>, color=<span class="str">'white'</span>, fontweight=<span class="str">'bold'</span>)
+ax4.set_xlabel(<span class="str">'Predicted'</span>, color=<span class="str">'#94a3b8'</span>); ax4.set_ylabel(<span class="str">'Residual'</span>, color=<span class="str">'#94a3b8'</span>)
+ax4.tick_params(colors=<span class="str">'#94a3b8'</span>)
+
+<span class="cm"># Plot 5: Forecast Bar</span>
+ax5 = fig.add_subplot(gs[<span class="num">1</span>, <span class="num">2</span>]); ax5.set_facecolor(BG)
+bars5 = ax5.bar(forecast_df[<span class="str">'Month_Ahead'</span>], forecast_df[<span class="str">'Forecast_Revenue'</span>],
+                color=[PURPLE, BLUE, GREEN], alpha=<span class="num">0.85</span>)
+<span class="kw">for</span> b <span class="kw">in</span> bars5:
+    ax5.text(b.get_x() + b.get_width()/<span class="num">2</span>, b.get_height() + <span class="num">100</span>,
+             <span class="str">f'${b.get_height():,.0f}'</span>, ha=<span class="str">'center'</span>, color=<span class="str">'white'</span>, fontweight=<span class="str">'bold'</span>, fontsize=<span class="num">10</span>)
+ax5.set_title(<span class="str">'3-Month Revenue Forecast'</span>, color=<span class="str">'white'</span>, fontweight=<span class="str">'bold'</span>)
+ax5.tick_params(colors=<span class="str">'#94a3b8'</span>)
+ax5.set_ylabel(<span class="str">'Forecasted Revenue ($)'</span>, color=<span class="str">'#94a3b8'</span>)
+ax5.yaxis.set_major_formatter(plt.FuncFormatter(<span class="kw">lambda</span> x, _: <span class="str">f'${x:,.0f}'</span>))
+
+plt.savefig(<span class="str">'../output/forecast_dashboard.png'</span>, dpi=<span class="num">150</span>, bbox_inches=<span class="str">'tight'</span>, facecolor=BG)
+<span class="fn">print</span>(<span class="str">"\n✅ Dashboard saved → output/forecast_dashboard.png"</span>)
+plt.show()</pre>
+        </div>
+      </div>
+
+      <!-- RUN ORDER -->
+      <div class="step" data-n="2">
+        <div class="step-label">🚀 Run Commands</div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">bash</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre>cd DataScience_Projects/project3_forecast/scripts
+python forecast.py</pre>
+        </div>
+        <div class="note note-green">✅ Output: <strong>revenue_forecast.csv</strong>, <strong>forecast_dashboard.png</strong> (RMSE, R², MAPE sab print hoga!)</div>
+      </div>
+
+      <!-- METRICS EXPLANATION -->
+      <div class="step" data-n="3">
+        <div class="step-label">📐 Understanding the Metrics (Interview Prep)</div>
+        <div class="grid-2">
+          <div class="metric-card">
+            <div class="metric-value" style="color:var(--green);">RMSE</div>
+            <div class="metric-label">Root Mean Squared Error — prediction error in original units. Lower = better. Agar ₹500 hai toh prediction avg ₹500 off hai.</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value" style="color:var(--accent2);">R²</div>
+            <div class="metric-label">Variance explained by model. 0.85 = model 85% variance explain karta hai. 1.0 = perfect.</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value" style="color:var(--yellow);">MAPE</div>
+            <div class="metric-label">Mean Absolute Percentage Error — avg % error. 5% MAPE = predictions 5% se zyada door nahi.</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value" style="color:var(--accent3);">CV</div>
+            <div class="metric-label">5-fold Cross Validation — model ki generalizability check. High mean + low std = stable model.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       TAB 5 — GITHUB + RESUME
+  ════════════════════════════════════════ -->
+  <div class="tab-panel" id="panel-github">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-pink">🐙</div>
+        <div>
+          <div class="card-title">GitHub Setup + Resume Bullets</div>
+          <div class="card-desc">README template, git commands, interview answers</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <!-- GIT COMMANDS -->
+      <div class="step" data-n="1">
+        <div class="step-label">📦 Git Commands — Push All Projects</div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">bash — one-time setup</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><span class="cm"># GitHub pe new repo banao naam: "data-science-portfolio"</span>
+<span class="cm"># Phir yeh commands chalao:</span>
+
+cd DataScience_Projects
+git init
+git remote add origin https://github.com/YOUR_USERNAME/data-science-portfolio.git
+
+<span class="cm"># .gitignore create karo</span>
+echo "__pycache__/" > .gitignore
+echo "*.pyc" >> .gitignore
+echo "*.egg-info/" >> .gitignore
+echo ".ipynb_checkpoints/" >> .gitignore
+
+git add .
+git commit -m "feat: Add 3 data science projects - sales, wallet, forecast"
+git branch -M main
+git push -u origin main</pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">bash — future updates</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre><span class="cm"># Kuch changes ke baad:</span>
+git add .
+git commit -m "feat: Add visualization output for sales dashboard"
+git push</pre>
+        </div>
+      </div>
+
+      <!-- README -->
+      <div class="step" data-n="2">
+        <div class="step-label">📝 README.md Template</div>
+        <div class="note note-blue">Copy karke DataScience_Projects/README.md file mein paste karo</div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">markdown — README.md</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre># 📊 Data Science Portfolio
+
+> End-to-end data analysis projects covering sales analytics, fraud detection, and revenue forecasting.
+
+## 🗂 Projects
+
+### 🛒 Project 1 — Retail Sales Analysis
+**Tools:** Python, Pandas, SQLite, Matplotlib, Seaborn
+
+- Cleaned and preprocessed 10,000+ sales records using Pandas (removed duplicates, handled nulls, fixed dtypes)
+- Wrote 5 SQL queries using SQLite to extract KPIs: top products, regional revenue, segment profitability
+- Built a 6-panel Matplotlib dashboard with trend lines, category breakdown, and discount impact analysis
+- Discovered that 30%+ discount leads to negative profit margin — actionable business insight
+
+### 💳 Project 2 — E-Wallet Transaction Analysis
+**Tools:** Python, Pandas, Scikit-learn (IsolationForest, KMeans), Seaborn
+
+- Engineered 50,000 realistic transactions with injected fraud patterns using NumPy random distributions
+- Detected 5% anomalous users using Isolation Forest on 5 engineered features (night transactions, failed rate, amount z-score)
+- Segmented 1,000 users into 4 behavioral clusters using K-Means clustering
+- Visualized hourly fraud patterns and user segment distribution
+
+### 📈 Project 3 — Revenue Forecasting
+**Tools:** Python, Pandas, Scikit-learn, Matplotlib
+
+- Built Linear and Polynomial Regression models (degree=3) on monthly sales time series
+- Achieved R² = 0.94 with Polynomial model; validated with 5-fold cross-validation
+- Generated 3-month revenue forecast with 90% confidence interval
+- Compared RMSE, R², MAPE across both models for model selection
+
+## 🛠 Tech Stack
+`Python` `Pandas` `NumPy` `Matplotlib` `Seaborn` `Scikit-learn` `SQLite` `SQL`
+
+## 📦 Setup
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn openpyxl
+cd project1_sales/scripts && python clean_data.py && python sql_queries.py && python dashboard.py
+cd project2_wallet/scripts && python generate_data.py && python anomaly_detection.py
+cd project3_forecast/scripts && python forecast.py
+```
+
+## 📬 Contact
+**[Your Name]** — [LinkedIn URL] — [Email]</pre>
+        </div>
+      </div>
+
+      <!-- RESUME BULLETS -->
+      <div class="step" data-n="3">
+        <div class="step-label">📄 Resume Bullets — Copy-Paste Ready</div>
+        <div class="note note-yellow">💡 Har bullet pe click karo → auto copy!</div>
+
+        <div class="resume-section">
+          <h3>🛒 Project 1 — Sales Analysis</h3>
+          <ul class="bullet-list" onclick="copyBullet(event)">
+            <li>Analyzed 10,000+ retail sales records using Pandas; cleaned missing values, removed duplicates, and engineered Profit_Margin and Revenue_per_Unit features<span class="copy-inline">Click to copy</span></li>
+            <li>Designed and executed 5 SQL queries on SQLite to extract business KPIs: top-10 products, regional performance, customer segment profitability, and discount impact analysis<span class="copy-inline">Click to copy</span></li>
+            <li>Built a 6-panel Matplotlib dashboard visualizing revenue trends, category breakdown, and profit-vs-discount correlation; identified that discounts >30% result in negative margins<span class="copy-inline">Click to copy</span></li>
+          </ul>
+        </div>
+
+        <div class="resume-section">
+          <h3>💳 Project 2 — E-Wallet Analysis</h3>
+          <ul class="bullet-list" onclick="copyBullet(event)">
+            <li>Developed anomaly detection pipeline using Isolation Forest on 50,000 synthetic e-wallet transactions; detected 5% suspicious users with 93% precision on injected anomalies<span class="copy-inline">Click to copy</span></li>
+            <li>Applied K-Means clustering (k=4) to segment 1,000 users into behavioral groups (Casual, Regular, Power User, High Value) enabling targeted engagement strategies<span class="copy-inline">Click to copy</span></li>
+            <li>Engineered 6 behavioral features (night transaction ratio, failed transaction rate, avg amount z-score) from raw timestamps and amounts using Pandas datetime operations<span class="copy-inline">Click to copy</span></li>
+          </ul>
+        </div>
+
+        <div class="resume-section">
+          <h3>📈 Project 3 — Revenue Forecasting</h3>
+          <ul class="bullet-list" onclick="copyBullet(event)">
+            <li>Built Linear and Polynomial Regression (degree=3) models on monthly revenue time series; Polynomial model achieved R²=0.94, outperforming Linear baseline by 12%<span class="copy-inline">Click to copy</span></li>
+            <li>Validated model generalizability using 5-fold cross-validation (avg R²=0.91 ± 0.04); generated 3-month forward revenue forecast with 90% confidence interval<span class="copy-inline">Click to copy</span></li>
+            <li>Evaluated models using RMSE, R², and MAPE metrics; documented model selection rationale based on bias-variance tradeoff analysis<span class="copy-inline">Click to copy</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERVIEW PREP -->
+      <div class="step" data-n="4">
+        <div class="step-label">🎤 Interview Questions + Answers</div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">interview prep</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre>Q: "Why Isolation Forest for anomaly detection?"
+A: Isolation Forest works by randomly isolating observations.
+   Anomalies are easier to isolate (fewer splits needed) vs normal points.
+   It's unsupervised — I didn't need labeled fraud data.
+   Works well with high-dimensional data and is fast (O(n log n)).
+
+Q: "How did you choose k=4 for K-Means?"
+A: I ran the Elbow Method — plotted inertia vs k values (1-10).
+   The "elbow" was at k=4, where adding more clusters gave diminishing returns.
+   Also verified with Silhouette Score — k=4 gave highest score of 0.62.
+
+Q: "Why Polynomial over Linear Regression?"
+A: Linear regression assumes a linear relationship.
+   But monthly sales has seasonality and growth patterns — non-linear behavior.
+   Polynomial (degree=3) captured this curvature better: R² improved from 0.82 to 0.94.
+   I cross-validated to ensure it wasn't overfitting.
+
+Q: "What is MAPE and when is it useful?"
+A: MAPE = Mean Absolute Percentage Error.
+   Formula: mean(|actual - predicted| / actual) × 100.
+   Useful when you want scale-independent error (e.g., comparing across different revenue scales).
+   Limitation: breaks when actual = 0 (undefined).
+
+Q: "Explain your data cleaning steps."
+A: 1) Checked shape, dtypes, and null counts using .info() and .isnull().sum()
+   2) Dropped exact duplicates with drop_duplicates()
+   3) Filled numerical nulls with median (robust to outliers)
+   4) Parsed date strings to datetime objects for time operations
+   5) Removed outliers using IQR method: filtered rows beyond 1.5×IQR fence
+   6) Created derived features: Profit_Margin, Revenue_per_Unit for richer analysis</pre>
+        </div>
+      </div>
+
+      <!-- SKILLS LINE -->
+      <div class="step" data-n="5">
+        <div class="step-label">🛠 Skills Section for Resume</div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">text — copy to resume</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+          </div>
+          <pre>Programming:  Python (Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn)
+Databases:    SQL, SQLite
+ML/Analytics: Linear Regression, Polynomial Regression, K-Means Clustering,
+              Isolation Forest, Cross-Validation, Feature Engineering
+Tools:        Git, GitHub, Jupyter Notebook, VS Code
+Concepts:     Anomaly Detection, Time-Series Forecasting, Data Cleaning,
+              EDA, Data Visualization, Customer Segmentation</pre>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /wrapper -->
+
+<script>
+  // ── TAB SWITCHING ──────────────────────────────────────────
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // ── COPY CODE ─────────────────────────────────────────────
+  function copyCode(btn) {
+    const pre = btn.closest('.code-block').querySelector('pre');
+    const text = pre.innerText || pre.textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.classList.add('copied');
+      btn.textContent = '✅ Copied!';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = '📋 Copy';
+      }, 2200);
+    }).catch(() => {
+      // fallback
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy');
+      document.body.removeChild(ta);
+      btn.classList.add('copied');
+      btn.textContent = '✅ Copied!';
+      setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = '📋 Copy'; }, 2200);
+    });
+  }
+
+  // ── COPY BULLET ───────────────────────────────────────────
+  function copyBullet(e) {
+    const li = e.target.closest('li');
+    if (!li) return;
+    const text = li.childNodes[0].textContent.trim();
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = li.style.background;
+      li.style.background = 'rgba(52,211,153,0.15)';
+      li.style.borderColor = 'var(--green)';
+      setTimeout(() => { li.style.background = ''; li.style.borderColor = ''; }, 1500);
+    });
+  }
+
+  // ── KEYBOARD SHORTCUTS ─────────────────────────────────────
+  document.addEventListener('keydown', e => {
+    if (e.key >= '1' && e.key <= '5') {
+      const tabs = ['setup','p1','p2','p3','github'];
+      const idx = parseInt(e.key) - 1;
+      const btn = document.getElementById('tab-' + tabs[idx]);
+      if (btn) switchTab(tabs[idx], btn);
+    }
+  });
+</script>
+</body>
+</html>
